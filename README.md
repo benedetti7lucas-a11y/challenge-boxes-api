@@ -2,6 +2,8 @@
 
 API REST para gestión de reservas de turnos en talleres mecánicos.
 
+**Proyecto FrontEnd github** https://github.com/benedetti7lucas-a11y/challenge-boxes-frontend
+
 ## Tecnologías
 
 - **.NET 8**
