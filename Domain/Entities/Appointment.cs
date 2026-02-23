@@ -18,7 +18,7 @@ public class Contact
 public class Appointment
 {
     public Guid AppointmentId { get; set; } = Guid.NewGuid();
-    public required string PlaceId { get; set; }
+    public required int PlaceId { get; set; }
     public required DateTime AppointmentAt { get; set; }
     public required string ServiceType { get; set; }
     public required Contact Contact { get; set; }

@@ -82,7 +82,7 @@ public class AppointmentModule : ICarterModule
     {
         var appointment = new Appointment
         {
-            PlaceId = dto.PlaceId.ToString(),
+            PlaceId = dto.PlaceId,
             AppointmentAt = dto.AppointmentAt,
             ServiceType = dto.ServiceType,
             Contact = new Contact

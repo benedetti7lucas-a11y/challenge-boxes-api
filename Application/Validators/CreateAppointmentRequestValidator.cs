@@ -1,12 +1,17 @@
 using FluentValidation;
 using TecnomBoxesApi.Application.DTOs;
+using TecnomBoxesApi.Application.Interfaces;
 
 namespace TecnomBoxesApi.Application.Validators;
 
 public class CreateAppointmentRequestValidator : AbstractValidator<CreateAppointmentRequestDto>
 {
-    public CreateAppointmentRequestValidator()
+    private readonly IMemoryRepository _repository;
+
+    public CreateAppointmentRequestValidator(IMemoryRepository repository)
     {
+        _repository = repository;
+
         RuleFor(x => x.Contact)
             .NotNull().WithMessage("El contacto es requerido")
             .SetValidator(new CreateContactDtoValidator());
@@ -25,6 +30,11 @@ public class CreateAppointmentRequestValidator : AbstractValidator<CreateAppoint
         RuleFor(x => x.Vehicle)
             .SetValidator(new CreateVehicleDtoValidator()!)
             .When(x => x.Vehicle != null);
+
+        RuleFor(x => x)
+            .Must(appointment => !_repository.HasConflictingAppointment(appointment.PlaceId, appointment.AppointmentAt))
+            .WithMessage(appointment => $"Ya existe un turno agendado en la fecha/hora seleccionada en este taller")
+            .WithName("AppointmentAt");
     }
 
     private static bool BeAFutureDate(DateTime date)

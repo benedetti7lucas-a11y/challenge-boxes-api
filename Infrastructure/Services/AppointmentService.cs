@@ -25,16 +25,14 @@ public class AppointmentService : IAppointmentService
     {
         try
         {
-            if (!int.TryParse(appointment.PlaceId, out int placeIdInt) ||
-                !await ValidateWorkshopExistsAsync(placeIdInt))
+            if (!await ValidateWorkshopExistsAsync(appointment.PlaceId))
             {
                 throw new ArgumentException($"Workshop with ID '{appointment.PlaceId}' does not exist or is not active");
             }
 
-            appointment.WorkshopName = await GetWorkshopNameAsync(placeIdInt);
+            appointment.WorkshopName = await GetWorkshopNameAsync(appointment.PlaceId);
 
             _repository.AddAppointment(appointment);
-
 
             return appointment;
         }

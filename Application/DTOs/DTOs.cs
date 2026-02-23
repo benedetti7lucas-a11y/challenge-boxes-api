@@ -50,7 +50,7 @@ public class CreateVehicleDto
 public class AppointmentResponseDto
 {
     public required string AppointmentId { get; set; }
-    public required string PlaceId { get; set; }
+    public required int PlaceId { get; set; }
     public required string WorkshopName { get; set; }
     public required DateTime AppointmentAt { get; set; }
     public required string ServiceType { get; set; }

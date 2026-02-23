@@ -13,4 +13,5 @@ public interface IMemoryRepository
 {
     void AddAppointment(Appointment appointment);
     IEnumerable<Appointment> GetAllAppointments();
+    bool HasConflictingAppointment(int placeId, DateTime appointmentAt);
 }

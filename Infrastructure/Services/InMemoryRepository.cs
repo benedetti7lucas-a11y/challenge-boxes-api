@@ -17,4 +17,11 @@ public class InMemoryRepository : IMemoryRepository
     {
         return _appointments.ToArray();
     }
+
+    public bool HasConflictingAppointment(int placeId, DateTime appointmentAt)
+    {
+        return _appointments.Any(a =>
+            a.PlaceId == placeId &&
+            a.AppointmentAt == appointmentAt);
+    }
 }
